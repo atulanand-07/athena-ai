@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
         type:String,
         unique:true
     },
-    username:String,
+    name:String,
     email:String,
     avatar:String
 },{

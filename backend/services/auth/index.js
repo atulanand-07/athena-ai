@@ -1,37 +1,19 @@
 import express from "express"
 import dotenv from "dotenv"
-
-
 import connectDB from "./config/db.config.js"
-import authRoutes from "./routes/auth.route.js"
-
-
+import router from "./routes/auth.route.js"
 dotenv.config()
 
-const PORT = process.env.PORT || 8001
+const port =process.env.PORT
 
-const app = express()
-
+const app=express()
 app.use(express.json())
-
-app.use("/", authRoutes)
-
-app.get("/", (req, res) => {
-    res.json({
-        message: "Hello from Auth!"
-    })
+app.use("/",router)
+app.get("/",(req,res)=>{
+    res.json({message:"hello from auth"})
 })
 
-const start = async () => {
-    try {
-        await connectDB()
-        app.listen(PORT, () => {
-            console.log(`Auth started at port : ${PORT}`)
-        })
-    } catch (error) {
-        console.error("Auth service failed to start:", error.message)
-        process.exit(1)
-    }
-}
-
-start()
+app.listen(port,()=>{
+    console.log(`auth started at ${port}`)
+    connectDB()
+})
